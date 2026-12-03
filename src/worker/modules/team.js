@@ -1858,6 +1858,12 @@ const factory = (Util, Hash, Constants, Realtime, ProxyManager,
                 var myData = Messaging.createData(ctx.store.proxy, false);
                 var state = roster.getState();
                 rosterState = state.members[myKeys.curvePublic];
+                // Check if you're already invited to this team (pending roster member)
+                if (state.members && state.members[myData.curvePublic]) {
+                    roster.stop();
+                    waitFor.abort();
+                    return void cb({error: 'ALREADY_INVITED'});
+                }
                 roster.accept(myData.curvePublic, waitFor(function (err) {
                     roster.stop();
                     if (err) {
