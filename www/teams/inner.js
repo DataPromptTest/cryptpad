@@ -1425,6 +1425,15 @@ define([
                         console.error(obj.error);
                         // Wrong password or other error...
                         waitFor.abort();
+                        if (obj.error === 'ALREADY_MEMBER' || obj.error === 'ALREADY_INVITED') {
+                            // The link is valid, but the user is already in the team or already invited
+                            $(errorBlock).text(obj.error === 'ALREADY_MEMBER' ?
+                                Messages.team_inviteAlreadyMemberError :
+                                Messages.team_inviteAlreadyInvitedError).show();
+                            $(div).empty();
+                            $inviteDiv.empty();
+                            return;
+                        }
                         if (obj.error === 'INVALID_INVITE_CONTENT') {
                             // Wrong password...
                             var $divLink = $('div.cp-team-link').empty();
