@@ -849,6 +849,8 @@
     "team_cat_link": "Invitation Link",
     "team_links": "Invitation Links",
     "team_inviteInvalidLinkError": "This invitation link is not valid.",
+    "team_inviteAlreadyMemberError": "You are already a member of this team.",
+    "team_inviteAlreadyInvitedError": "You already have a pending invitation to this team. You can accept it from your notifications.",
     "team_inviteLinkError": "There was an error while creating the link.",
     "burnAfterReading_linkBurnAfterReading": "View once and self-destruct",
     "burnAfterReading_warningLink": "You have set this document to self-destruct. Once a recipient visits this link, they will be able to see the document once before it is permanently deleted.",

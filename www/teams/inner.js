@@ -1435,6 +1435,20 @@ define([
                             }
                             return;
                         }
+                        if (obj.error === 'ALREADY_MEMBER') {
+                            // The user is already a member of this team
+                            $(errorBlock).text(Messages.team_inviteAlreadyMemberError).show();
+                            $(div).empty();
+                            $inviteDiv.empty();
+                            return;
+                        }
+                        if (obj.error === 'ALREADY_INVITED') {
+                            // The user already has a pending invitation to this team
+                            $(errorBlock).text(Messages.team_inviteAlreadyInvitedError).show();
+                            $(div).empty();
+                            $inviteDiv.empty();
+                            return;
+                        }
                         $(errorBlock).text(Messages.team_inviteInvalidLinkError).show();
                         $(div).empty();
                         $inviteDiv.empty();
