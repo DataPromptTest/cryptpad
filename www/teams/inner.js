@@ -1435,7 +1435,13 @@ define([
                             }
                             return;
                         }
-                        $(errorBlock).text(Messages.team_inviteInvalidLinkError).show();
+                        var errMsg = Messages.team_inviteInvalidLinkError;
+                        if (obj.error === 'ALREADY_MEMBER') {
+                            errMsg = Messages.team_inviteAlreadyMember;
+                        } else if (obj.error === 'ALREADY_INVITED') {
+                            errMsg = Messages.team_inviteAlreadyInvited;
+                        }
+                        $(errorBlock).text(errMsg).show();
                         $(div).empty();
                         $inviteDiv.empty();
                         return;
